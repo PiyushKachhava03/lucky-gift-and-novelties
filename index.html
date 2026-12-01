@@ -149,6 +149,7 @@
       }, 600);
     }, true);
   </script>
+  <script src="assets/catalog-photo-data.js"></script>
   <script>
     // Update the products below with your current in-store stock and prices before publishing.
     const products=[
@@ -522,6 +523,7 @@
       {id:348,name:"Garnier Super UV Invisible Serum Sunscreen SPF 50+",category:"Garnier · Beauty & Personal care",categories:['Cosmetics',"Garnier"],price:349,tag:"30 ml · SPF 50+",description:"Garnier Super UV Invisible Serum Sunscreen, SPF 50+, 30 ml.",image:"https://raw.githubusercontent.com/PiyushKachhava03/lucky-gift-and-novelties/main/assets/garnier-super-uv-invisible-serum-sunscreen-30ml.jpg"},
       {id:349,name:"Glow & Lovely Bright Glow Face Wash",category:"Glow & Lovely · Beauty & Personal care",categories:['Cosmetics',"Glow & Lovely"],price:30,tag:"20 g",description:"Glow & Lovely Bright Glow Face Wash, 20 g.",image:"https://raw.githubusercontent.com/PiyushKachhava03/lucky-gift-and-novelties/main/assets/glow-lovely-3x-bright-glow-face-wash-50g.jpg"}
     ];
+    products.forEach(product=>{const photoKey=window.catalogPhotoIds?.[product.id];if(photoKey&&window.catalogPhotoData?.[photoKey])product.image=window.catalogPhotoData[photoKey]});
     const money=n=>'₹'+n.toLocaleString('en-IN');let cart=JSON.parse(localStorage.getItem('lgn-cart')||'{}');let activeFilter='All';let cosmeticsBrand='All';let query='';const shadeTouched={};const selectedShades={48:'01 · Vamp Me Up!'};
 
     const grid=document.getElementById('productGrid');
